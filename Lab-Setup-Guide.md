@@ -17,16 +17,20 @@ devices separate.
 ### 1. Creating the Isolated Virtual Netowrk (`labnet`)
 
 - Opened https://www.virtualbox.org/wiki/Downloads and downloaded Virtual Box 7.2.224 platform package that says macOs/Apple silicon hosts
-- 
-- <img width="596" height="289" alt="image" src="https://github.com/user-attachments/assets/97dab0c5-c4d4-41e2-9d80-017330e3782a" />
+<img width="596" height="289" alt="image" src="https://github.com/user-attachments/assets/97dab0c5-c4d4-41e2-9d80-017330e3782a" />
 
 -  While installing, I wanted to compare the checksum of the downloaded package to verify that the package was not tampered with
 ```bash
 erik_lee@Eriks-MacBook-Pro downloads % shasum -a 256 ~/Downloads/VirtualBox-7.2.24-175303-macOSArm64.dmg      
 f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_lee/Downloads/VirtualBox-7.2.24-175303-macOSArm64.dmg
 ```
+<img width="860" height="65" alt="image" src="https://github.com/user-attachments/assets/e1d1e02b-25ef-46d0-96e1-39f9b5e9120f" />
+
 - This matched up with the SHA256 checksum posted in VirtualBox.
 - Next, I an operating system for my virtual machine. I went with windows 11 for compatability to my macbook pro.
+
+<img width="955" height="563" alt="image" src="https://github.com/user-attachments/assets/f7495002-5fad-4cdd-9dd0-a67614dddc47" />
+
 - I adjusted the setup so that i would create an iso image file with the recommended defaulted settings before letting it download.
 - Once downloaded, I can now create a Windows 11 virtual machine. Configured the virtual machine with windows 11 and set specifications to base memory of 8096 and 4 cpu processors.
 - Adjusting the base memory and cpu processors was necessary for Windows 11 tsince have significantly higher hardware requirements than older 32-bit or lightweight OSs.
