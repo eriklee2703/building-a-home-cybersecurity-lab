@@ -1,15 +1,14 @@
 # Building My Home Cybersecurity Lab
 
 ## Overview
-An isolated "practice environment" on my Mac computer using virtual machines.
-This lets me practice cybersecurity tools and network testing safely, keeping my real home  WiFi and personal
-devices separate.
+I created an isolated "practice environment" on my Mac computer using virtual machines.
+This lets me practice cybersecurity tools and network testing safely.
 
 ## What Makes Up the Lab
-- **Host Computer (macOS):** My main laptop running Oracle VirtualBox, which enables me to run virtual computers inside windows on my screen.
-- **Testing Computer (Kali Linux):** A virtual computer composed of security scanning and network auditing tools.
-- **Practice Target (Windows 11):** A separate virtual Windows computer that acts as a safe target for testing firewall rules and security settings.
-- **Private Virtual Network (`labnet`):** A virtual network cable connecting only my Kail Linux and Windows 11 virtual computers together.
+- **Host Computer (macOS):** My main laptop (2021 MacBook Pro with an Apple M1 Pro chip) running Oracle VirtualBox, which enables me to run virtual computers inside windows on my screen.
+- **Testing Computer (Kali Linux):** A virtual computer loaded with security scanning and network auditing tools (`192.168.10.20`).
+- **Practice Target (Windows 11):** A separate virtual Windows computer that acts as a safe target for testing firewall rules and security settings (`192.168.10.10`).
+- **Private Virtual Network (`labnet`):** A virtual network switch connecting only my Kali Linux and Windows 11 virtual computers together.
 
 ## Step by Step Setup
 - For context, I'm using a 2021 MacBook Pro that uses an Apple M1 Pro chip
