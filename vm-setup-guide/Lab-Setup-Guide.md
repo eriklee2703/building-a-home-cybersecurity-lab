@@ -17,8 +17,7 @@ devices separate.
 ### 1. Creating the Isolated Virtual Netowrk (`labnet`)
 
 - Opened https://www.virtualbox.org/wiki/Downloads and downloaded Virtual Box 7.2.224 platform package that says macOs/Apple silicon hosts
-https://github.com/eriklee2703/network-hardening-homelab-/edit/main/vm-setup-guide/Lab-Setup-Guide.md#:~:text=01%2Dvirtual%2Dbox%2Dinstall.png
-
+![VirtualBox Install](images/01-virtual-box-install.png)
 -  While installing, I wanted to compare the checksum of the downloaded package to verify that the package was not tampered with
 ```bash
 erik_lee@Eriks-MacBook-Pro downloads % shasum -a 256 ~/Downloads/VirtualBox-7.2.24-175303-macOSArm64.dmg      
