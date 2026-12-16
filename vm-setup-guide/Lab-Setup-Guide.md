@@ -18,7 +18,7 @@ devices separate.
 
 - Opened https://www.virtualbox.org/wiki/Downloads and downloaded Virtual Box 7.2.224 platform package that says macOs/Apple silicon hosts
 
-<img width="860" alt="VirtualBox Install" src="images/01-virtual-box-install.png"
+<img width="860" alt="VirtualBox Install" src="images/01-virtual-box-install.png" />
 
 -  While installing, I wanted to compare the checksum of the downloaded package to verify that the package was not tampered with
 ```bash
