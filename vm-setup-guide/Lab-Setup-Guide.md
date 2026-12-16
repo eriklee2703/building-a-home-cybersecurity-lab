@@ -11,11 +11,11 @@ This lets me practice cybersecurity tools and network testing safely.
 - **Private Virtual Network (`labnet`):** A virtual network switch connecting only my Kali Linux and Windows 11 virtual computers together.
 
 ## Step by Step Setup
-- For context, I'm using a 2021 MacBook Pro that uses an Apple M1 Pro chip
 
-### 1. Creating the Isolated Virtual Netowrk (`labnet`)
-
-- Opened https://www.virtualbox.org/wiki/Downloads and downloaded Virtual Box 7.2.224 platform package that says macOs/Apple silicon hosts
+### 1. Installing VirtualBox & Provisioning the Virtual Machines
+1. **Downloaded and Verified VirtualBox:**
+   - Opened the [Oracle VirtualBox Downloads page (https://www.virtualbox.org/wiki/Downloads) and downloaded the **VirtualBox 7.2.24** platform package for **macOS / Apple Silicon hosts**.
+   - Before installing, I verified the file's SHA-256 checksum in the Mac Terminal to confirm the package had not been tampered with:
 
 <img width="860" alt="VirtualBox Install" src="images/01-virtual-box-install.png" />
 
