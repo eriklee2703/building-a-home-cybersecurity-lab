@@ -25,12 +25,12 @@ devices separate.
 erik_lee@Eriks-MacBook-Pro downloads % shasum -a 256 ~/Downloads/VirtualBox-7.2.24-175303-macOSArm64.dmg      
 f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_lee/Downloads/VirtualBox-7.2.24-175303-macOSArm64.dmg
 ```
-<img width="860" height="65" alt="image" src="https://github.com/user-attachments/assets/e1d1e02b-25ef-46d0-96e1-39f9b5e9120f" />
+<img width="860" alt="SHA256 Checksum" src="images/02-sha256-checksum.png" />
 
 - This matched up with the SHA256 checksum posted in VirtualBox.
 - Next, I an operating system for my virtual machine. I went with windows 11 for compatability to my macbook pro.
 
-<img width="955" height="563" alt="image" src="https://github.com/user-attachments/assets/f7495002-5fad-4cdd-9dd0-a67614dddc47" />
+<img width="860" alt="Windows 11 Install" src="images/03-windows11-install.png" />
 
 - I adjusted the setup so that i would create an iso image file with the recommended defaulted settings before letting it download.
 - Once downloaded, I can now create a Windows 11 virtual machine. Configured the virtual machine with windows 11 and set specifications to base memory of 8096 and 4 cpu processors.
@@ -38,6 +38,9 @@ f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_le
 - Windows 11 is a heavy program. The default settings (4 GB RAM and 2 CPU cores) gave it just enough memory to turn on, but not enough room to open the full installation menu. Giving it 8 GB of RAM and 4 CPU cores gave Windows enough breathing room to launch properly.
 - Improper configuration will result in boot failure
 - I also installed Kali linux to act as the attacking/sandbox machine.
+
+<img width="860" alt="Kali Linux Install" src="images/04-kali-linux-install.png" />
+
 - Since the prebuilt Kali linux machine images were strictly built for x86/64 processors. I had to install another ARM 64 iso image for Apple Silicon.
 - After installing, I again had to configure the Base memory to 4096 MB and 3 core processors to make sure Kali Linux will run properly.
 
