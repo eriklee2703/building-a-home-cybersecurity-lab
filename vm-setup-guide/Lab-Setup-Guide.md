@@ -72,14 +72,14 @@ sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.10.20/24 ipv4.met
 
    - On Windows 11, I configured the IPv4 settings through the Ethernet adapter properties, manually entering its IP address and subnet mask.
    - I left the default gateway and DNS fields blank since I was only trying to establish a connection between the two virtual machines.
-  
-<img width="860" alt="Kali Linux IP Configuration" src="images/07-kali-ip-configuration.png" />
+
+<img width="860" alt="Windows 11 IP Address Setup" src="images/06-windows11-ip-address-setup.png" />
     
 7. **Verified Network Connectivity & Saved Clean Snapshots:**
    - After assigning the static IP addresses, I verified the network configuration on both virtual machines.
    - On Kali Linux, I used `ip -br a` to check the network interface status and confirm that `192.168.10.20/24` was assigned to eth0.
 
-<img width="860" alt="Windows 11 IP Address Setup" src="images/06-windows11-ip-address-setup.png" />
+<img width="860" alt="Kali Linux IP Configuration" src="images/07-kali-ip-configuration.png" />
   
    - On Windows 11, I used `ipconfig` to confirm that `192.168.10.10` was assigned to the Ethernet adapter with a subnet mask of `255.255.255.0`.
 
