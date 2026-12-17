@@ -91,7 +91,7 @@ sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.10.20/24 ipv4.met
 
 - The test from Kali to the Windows 11 machine returned 4 packets transmitted, 4 received, and 0% packet loss, confirming successful communication.
 
-<img width="860" alt="Windows PowerShell Ping Test" src="images/10-powershell-ping.png" />
+<img width="600" alt="Windows PowerShell Ping Test" src="images/10-powershell-ping.png" />
    
 - The test from Windows 11 to Kali returned 4 packets transmitted, 4 received, and 0% packet loss, confirming successful communication the other direction.
 
