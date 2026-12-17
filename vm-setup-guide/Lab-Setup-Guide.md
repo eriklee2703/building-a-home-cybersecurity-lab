@@ -53,6 +53,7 @@ f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_le
     - Since the VirtualBox Internal Network does not automatically assign IP addresses by default, I manually configured static IPs on the `192.168.10.0/24` subnet and left the **Default Gateway** blank so neither VM can route traffic out to the internet.
     - I assigned the following addresses:
 
+
    | Virtual Machine | IP Address      | Subnet Mask     |
    | --------------- | --------------- | --------------- |
    | Kali Linux      | `192.168.10.20` | `255.255.255.0` |
