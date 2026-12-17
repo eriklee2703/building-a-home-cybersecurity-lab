@@ -60,7 +60,8 @@ f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_le
 
    - On Kali Linux, I used the following terminal commands to assign the IP address to its network interface (eth0) and bring the interface up:
    
-   insertimage05
+<img width="860" alt="Kali Linux IP Address Setup" src="images/05-kali-ip-address-setup.png" />
+
    
 - To make the IP configuration persistent across reboots, I also used nmcli to modify Kali's saved NetworkManager connection profile:
 
@@ -71,27 +72,26 @@ sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.10.20/24 ipv4.met
    - On Windows 11, I configured the Ipv4 settings through the Ethernet adapter properties, manually entering its IP address and subnet mask.
    - I left the default gateway and DNS fields blank since I was only trying to establish a connenction between the two virtual machines.
   
-   insert image 07
+<img width="860" alt="Kali Linux IP Configuration" src="images/07-kali-ip-configuration.png" />
     
 7. **Verified Network Connectivity & Saved Clean Snapshots:**
    - After assigning the static IP addresses, I verified the network configuration on both virtual machines.
-- On Kali Linux, I used ip -br a to check the network interface status and confirm that 192.168.10.20/24 was assigned to eth0.
+   - On Kali Linux, I used ip -br a to check the network interface status and confirm that 192.168.10.20/24 was assigned to eth0.
 
-insert image06
+<img width="860" alt="Windows 11 IP Address Setup" src="images/06-windows11-ip-address-setup.png" />
   
-- On Windows 11, I used ipconfig to confirm that 192.168.10.10 was assigned to the Ethernet adapter with a subnet mask of 255.255.255.0.
+   - On Windows 11, I used ipconfig to confirm that 192.168.10.10 was assigned to the Ethernet adapter with a subnet mask of 255.255.255.0.
 
-insert image 08
+<img width="860" alt="Windows 11 IP Configuration" src="images/08-windows11-configuration.png" />
+   
    - I then tested connectivity by sending ICMP echo requests using `ping` (`192.168.10.10` and `192.168.10.20`).
 
-   Insert image 9 
+<img width="860" alt="Kali Linux Ping Test" src="images/09-kali-ping.png" />
 
    - The test from Kali to Windows 11 machine returned 4 packets transmitted, 4 received, and 0% packet loss, confirming successful communication.
 
-   - Insert image10
-
+<img width="860" alt="Windows PowerShell Ping Test" src="images/10-powershell-ping.png" />
    - The test from Windows 11 to Kali machine returned 4 packets transmitted, 4 received, and 0% packet loss, confirming successful communication the other direction.
-
 
    - After verifying connectivity, I performed a full cold shutdown on both VMs (`sudo poweroff` on Kali and **Shut down** on Windows 11) and saved a snapshot called **`Clean Baseline - mytest Configured`**. This gives me a clean restore point to revert to after running tests.
 
