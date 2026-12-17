@@ -1,14 +1,14 @@
 # Building My Home Cybersecurity Lab
 
 ## Overview
-I created an isolated "practice environment" on my Mac computer using virtual machines.
-This lets me practice cybersecurity tools and network testing safely.
+I created an isolated sandbox environment on my Mac computer using VirtualBox, with Kali Linux serving as the testing machine and Windows 11 serving as the target machine.
+This environment allows me to practice networking, firewall testing, and traffic analysis without affecting my personal network
 
 ## What Makes Up the Lab
-- **Host Computer (macOS):** My main laptop (2021 MacBook Pro with an Apple M1 Pro chip) running Oracle VirtualBox, which enables me to run virtual computers inside windows on my screen.
-- **Testing Computer (Kali Linux):** A virtual computer loaded with security scanning and network auditing tools (`192.168.10.20`).
-- **Practice Target (Windows 11):** A separate virtual Windows computer that acts as a safe target for testing firewall rules and security settings (`192.168.10.10`).
-- **Private Virtual Network (`labnet`):** A virtual network switch connecting only my Kali Linux and Windows 11 virtual computers together.
+- **Host Computer (macOS):** My main laptop (2021 MacBook Pro with an Apple M1 Pro chip) running Oracle VirtualBox
+- **Testing Machine:** Kali Linux ARM64
+- **Practice Target:** Windows 11 ARM64
+- **Private Virtual Network (`mytest`):** A virtual network switch connecting only my Kali Linux and Windows 11 virtual computers together (VirtualBox Internal Network).
 
 ## Step by Step Setup
 
@@ -32,7 +32,7 @@ f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_le
   
 <img width="860" alt="Windows 11 Install" src="images/03-windows11-install.png" />
 
-   - I configured the VM with **8192 MB (8 GB) of Base Memory** and **4 CPU processors**. Windows 11 is resource-heavy—the default 4 GB RAM and 2 CPU cores gave it just enough memory to power on, but not enough headroom to reliably run the full installer without freezing or failing to boot.
+   - I configured the VM with **8096 MB of Base Memory** and **4 CPU processors**. Windows 11 is resource-heavy—the default 4 GB RAM and 2 CPU cores gave it just enough memory to power on, but not enough headroom to reliably run the full installer without freezing or failing to boot.
 
 3. **Built the Kali Linux ARM64 Testing VM:**
    - Because prebuilt VirtualBox images for Kali are built for `x86_64` processors, I downloaded the **Kali Linux ARM64 ISO** installer for Apple Silicon.
@@ -42,16 +42,22 @@ f3561eaeca926c4b06796c3b24b4dd30dac35f9b7488d4cd4e8744e22ccff755  /Users/erik_le
    - Allocated **4096 MB (4 GB) of Base Memory** and **3 CPU processors** so security tools and scans run smoothly.
 
 
-### 2. Creating a Sandbox Environment
-- Just because I created virtual machines does not mean they are in a safe sandbox environment. It still requires proper configuration to safely play
-  around without infecting the machine with malware.
-- When I do play around with sandbox environment, its important to snapshots which create a moment in time backup to revert any unwanted executions.
-- So in order to reduce risk of infecting the host machine, I had to re-network the virtual machines in a safe manner.
-- Virtual Box offers several networking options. The one I configured the machines to is an internal network where each virtual machine are in their own network, but not connected
-  to the internet/LAN.
-- Next step was to create a connected network to the devices so that they can talk to each other:
-- Once connected, the home lab is now set to begin
+### Creating a Sandbox Environment
+Simply creating virtual machines does not automatically isolate them from my home network. To prevent lab traffic or malware tests from reaching my Mac host or home WiFi, I configured an air-gapped virtual switch:
 
+1. **Connected Both VMs to `mytest`:**
+   - On both Kali Linux and Windows 11, I opened **Settings > Network (Adapter 1)**, changed **Attached to:** from **NAT** to **Internal Network**, and named the network **`mytest`**.
+   - Do not leave **Bridged Adapter** active during normal lab work, as Bridged connects the VM directly to the home LAN.
+   - Under **Advanced**, keep **Promiscuous Mode** set to **Deny** for standard point-to-point `ping` and direct `nmap` tests, or set it to **Allow VMs** when capturing/sniffing traffic across `mytest` (such as with Wireshark or `tcpdump`, or when monitoring traffic beyond packets addressed directly to Kali).
+
+2. **Assigned Static IP Addresses (No Gateway):**
+   - Because an Internal Network has no router or DHCP server to assign IP addresses automatically, I manually configured static IPs on the `192.168.10.0/24` subnet and left the **Default Gateway** blank so neither VM can route traffic out to the internet:
+     - **Kali Linux (`192.168.10.20`):** Configured `eth0` via NetworkManager (`nmcli`) with IP `192.168.10.20/24` and verified with `ip -br a` and `ip route`.
+     - **Windows 11 (`192.168.10.10`):** Opened Network Connections (`ncpa.cpl`) > **IPv4 Properties**, set IP address `192.168.10.10` and subnet mask `255.255.255.0`, and verified with `ipconfig`.
+
+3. **Verified Connectivity & Saved Clean Snapshots:**
+   - Verified communication between the two machines using `ping` (`192.168.10.10` and `192.168.10.20`).
+   - Performed a full cold shutdown on both VMs (`sudo poweroff` on Kali and **Shut down** on Windows 11) and saved a snapshot called **`Clean Baseline - mytest Configured`**. This gives me a clean restore point to revert to after running tests.
 
 
 ### Troubleshooting and Lessons Learned
