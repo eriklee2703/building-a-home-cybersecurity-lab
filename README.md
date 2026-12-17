@@ -24,4 +24,4 @@ The lab consists of two virtual machines: Kali Linux for security testing and Wi
 - Verified connectivity using `ping`.
 
 ## Setup Documentation
-See the [VM Setup Guide](vm-setup-guide/README.md) for installation steps, network configuration, commands, and screenshots.
+See the [VM Setup Guide](vm-setup-guide/Lab-Setup-Guide.md) for installation steps, network configuration, commands, and screenshots.
